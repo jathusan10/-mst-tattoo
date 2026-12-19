@@ -1,0 +1,56 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>MST Tattoo · Studio consent</title>
+<style>
+*{box-sizing:border-box}body{background:#171716;margin:auto;max-width:780px;color:#222;font:16px/1.5 system-ui;padding:16px}header,footer{color:#faf4e9;padding:22px 0}b,legend{font-weight:650}header b,small{color:#ef896a;letter-spacing:2px;font-weight:bold}h1{font:normal clamp(30px,6vw,48px)/1.1 Georgia;margin:12px 0}section{background:#fffdf8;border-radius:12px;margin:12px 0;padding:clamp(16px,4vw,30px)}h2{margin:0 0 16px;font: bold 24px Georgia;color:#913922}label,fieldset{display:block;margin:10px 0;min-width:0}fieldset{border:0;border-top:1px solid #ddd;padding:5px 0}legend{padding:0 6px 0 0}input,button{font:inherit;max-width:100%;accent-color:#963721}input:not([type=radio],[type=checkbox]),canvas{width:100%;display:block;background:white;border:1px solid #c8c4bc;border-radius:6px;padding:10px;margin-top:4px;color:#171716}canvas{touch-action:none;padding:0;aspect-ratio:3/1}input:is([type=radio],[type=checkbox]){width:19px;height:19px;vertical-align:middle;margin:0 7px 2px 0}fieldset label{display:inline-block;margin:4px 15px 4px 0;padding:5px 0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}button{cursor:pointer;padding:10px 14px;border:0;border-radius:6px;background:#e8e2da;margin:6px 4px 0 0}button[type=submit]{background:#ff936f;font-weight:bold}img{max-width:100%;max-height:200px}output{display:block;color:#952b10;font-weight:bold}p{margin:8px 0}.paper{display:none} @media(max-width:570px){.grid{display:block}}
+@page{size:A4;margin:12mm}
+@media print{body,header,section{background:white;color:black;padding:0;max-width:none;font:10pt/1.25 Arial}header b{color:black}h1{font-size:20pt}section{margin:12px 0}h2{font-size:15pt;margin-bottom:6px}.grid{display:grid}input:not([type=checkbox],[type=radio]),button,footer,.screen,canvas,output{display:none!important}.paper{display:block;font-weight:bold;overflow-wrap:anywhere}fieldset,fieldset label,label{margin:4px 0;padding:0}fieldset label{margin-right:15px}fieldset{border:0}legend{float:left;width:74%}label,fieldset,.sign{break-inside:avoid}#terms{break-before:page}img{max-height:105px}input:is([type=checkbox],[type=radio]){width:13px;height:13px}}
+</style>
+<header><b>MST TATTOO</b><h1>Client registration & consent</h1>Kokkuvil, Jaffna · 0768107204 · Since 2023
+<p class=screen>Studio demo · Use sample details only. This form stays on this device. Save a PDF before closing or clearing the form.</p></header>
+<form autocomplete=off>
+<section><h2>01 &nbsp; Personal information</h2><div id=personal class=grid></div>
+<label>Address<input required></label>
+<div class=screen><label>Client photo · Optional<input type=file id=photo accept="image/jpeg,image/png,image/webp"></label>Attach only with permission to include the photo in the signed record. Leave blank to skip.</div><img id=portrait hidden alt="Client photo">
+</section>
+<section><h2>02 &nbsp; Tattoo details</h2><div class=grid id=tattoo></div></section>
+<section><h2>03 &nbsp; Health information</h2>Tell the artist about any condition or medication before the procedure.<div id=health></div><label id=detail hidden style="display:none">Please give details for any Yes answers<input id=notes></label></section>
+<section id=terms><h2>04 &nbsp; Customer consent</h2></section>
+<section><h2>05 &nbsp; Payment details</h2><p class=screen>For the artist to complete with the customer before signing.</p><div id=pay class=grid></div></section>
+<section><h2>06 &nbsp; Signatures</h2><div class=grid id=names></div><p class=screen>Review all details together. Sign with a finger or mouse. Changing a field clears both signatures.</p><div class=grid id=pads></div><output id=msg role=alert></output></section>
+<footer><button type=submit>Print / Save as PDF</button><button type=button id=clearAll>Clear form</button><p>Select “Save as PDF” in the print dialog. Check the saved copy before starting the next client.</p></footer></form>
+<script>
+const $=id=>document.getElementById(id),form=document.querySelector('form')
+function field(group,title,id,type='text'){
+$(group).insertAdjacentHTML('beforeend','<label>'+title+'<input required id="'+id+'" type="'+type+'"></label>')}
+function choice(group,title,id,options=['Yes','No']){
+$(group).insertAdjacentHTML('beforeend','<fieldset><legend>'+title+'</legend>'+options.map(v=>'<label><input type=radio required name="'+id+'" value="'+v+'">'+v+'</label>').join('')+'</fieldset>')}
+field('personal','Full name','full');field('personal','Contact number','phone','tel');field('personal','Date of birth','birth','date');field('personal','Age','age','number');$('age').min=0
+field('tattoo','Tattoo design / name','design');field('tattoo','Body placement','body');field('tattoo','Tattoo size with units','size');field('tattoo','Appointment date','appt','date')
+choice('tattoo','Size','category',['Small','Medium','Large','Custom']);choice('tattoo','Style','styleChoice',['Black & Grey','Colour']);choice('tattoo','Cover-up','cover');choice('tattoo','Reference design provided','reference')
+;['Do you have any skin allergies?','Do you have any skin disease or infection in the tattoo area?','Do you have diabetes?','Do you have any blood-related disorder or bleeding condition?','Are you taking any regular medication, including blood thinners?','Have you ever fainted during a procedure?','Are you pregnant or breastfeeding (if applicable)?'].forEach((q,i)=>choice('health',q,'q'+i))
+;['I confirm that the information I have provided is true and complete.','I understand that a tattoo is intended to be permanent and removal may be difficult, costly and may not fully remove it.','I have discussed and checked the agreed design, spelling, size and placement before tattooing begins.','I have informed the artist of relevant allergies, skin conditions, medical conditions and medications.','I understand that healing and final appearance vary, and I will follow the written aftercare instructions.','I understand that I should contact a healthcare professional if I develop signs of infection or an unusual reaction.','I am choosing to receive this tattoo voluntarily and have had the opportunity to ask questions.'].forEach(t=>$('terms').insertAdjacentHTML('beforeend','<label><input type=checkbox required>'+t+'</label>'))
+field('pay','Total tattoo price (LKR)','total','number');field('pay','Advance payment (LKR)','advance','number');field('pay','Balance payment (LKR)','balance');$('balance').readOnly=true;field('pay','Payment method','method')
+for(let id of ['total','advance']){$(id).min=0;$(id).step='0.01'}
+field('names','Customer name','customer');field('names','Date signed','signed','date')
+const pads=['Customer','Artist'].map(name=>{
+let box=document.createElement('div');box.className='sign';box.innerHTML=name+' signature<canvas width=900 height=300 aria-label="'+name+' signature"></canvas><img class=paper alt="'+name+' signature"><button type=button>Clear signature</button>'; $('pads').append(box)
+let c=box.querySelector('canvas'),ctx=c.getContext('2d'),active=null,dist=0,x,y
+function clear(){active=null;ctx.clearRect(0,0,900,300);dist=0;box.querySelector('img').removeAttribute('src')}
+box.querySelector('button').onclick=clear
+function point(e){let r=c.getBoundingClientRect();return [(e.clientX-r.left)*900/r.width,(e.clientY-r.top)*300/r.height]}
+c.onpointerdown=e=>{active=e.pointerId;c.setPointerCapture(active);[x,y]=point(e)}
+c.onpointermove=e=>{if(active!==e.pointerId)return;let [a,b]=point(e);ctx.beginPath();ctx.lineWidth=5;ctx.lineCap='round';ctx.moveTo(x,y);ctx.lineTo(a,b);ctx.stroke();dist+=Math.hypot(a-x,b-y);x=a;y=b}
+c.onlostpointercapture=()=>active=null
+return {clear,valid:()=>dist>20,print:()=>box.querySelector('img').src=c.toDataURL()}})
+form.oninput=e=>{
+if(pads.some(p=>p.valid()))$('msg').textContent='Details changed. Please sign again.'
+pads.forEach(p=>p.clear())
+if(e.target===$('full'))$('customer').value=e.target.value
+let yes=!!$('health').querySelector('[value=Yes]:checked');$('detail').hidden=!yes;$('detail').style.display=yes?'block':'none';$('notes').required=yes;if(!yes)$('notes').value=''
+$('advance').max=$('total').value
+$('balance').value=$('total').value&&$('advance').value?(+$('total').value-$('advance').value).toFixed(2):''
+}
+$('photo').onchange=()=>{let img=$('portrait'),f=$('photo').files[0];URL.revokeObjectURL(img.src);img.hidden=true;img.removeAttribute('src');if(f){img.onload=()=>img.hidden=false;img.onerror=()=>{alert('Choose a readable JPEG, PNG or WebP photo.');$('photo').value=''};img.src=URL.createObjectURL(f)}}
+window.onbeforeprint=()=>{document.querySelectorAll('span.paper').forEach(s=>s.remove());form.querySelectorAll('input:not([type=radio],[type=checkbox],[type=file])').forEach(i=>{let s=document.createElement('span');s.className='paper';s.textContent=i.value;i.after(s)});pads.forEach(p=>p.print())}
+form.onsubmit=e=>{e.preventDefault();if(!pads.every(p=>p.valid())){$('msg').textContent='Both signatures are required.';return}if($('photo').files.length&&$('portrait').hidden){alert('Wait for the photo to display.');return}$('msg').textContent='';window.print()}
+$('clearAll').onclick=()=>{if(confirm('Clear this entire record? Unsaved details will be lost.')){form.reset();location.reload()}}
+</script></html>
